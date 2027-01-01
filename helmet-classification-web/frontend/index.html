@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelmCheck — Klasifikasi Ketepatan Penggunaan Helm</title>
+  <meta name="description" content="Aplikasi web untuk mengklasifikasikan ketepatan penggunaan helm pada pengendara sepeda motor menggunakan perbandingan model CNN Baseline dan MobileNetV2 Transfer Learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M16 7a8 8 0 0 1 8 8v3a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-3a8 8 0 0 1 8-8Zm0 8h8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4a7 7 0 0 1 7 7v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V11a7 7 0 0 1 7-7Z"/>
+            <path d="M12 11h7"/>
+            <path d="M9 16.5l1.5 3.5h3l1.5-3.5"/>
+          </svg>
+        </span>
+        <span>HelmCheck</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link active" href="index.html">Klasifikasi</a>
+        <a class="nav-link" href="evaluasi.html">Evaluasi</a>
+        <a class="nav-link" href="tentang.html">Tentang</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-chip" id="api-status-chip" title="Status koneksi model dan backend API">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Memeriksa API...</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-intro">
+        <h1>Klasifikasi Ketepatan Penggunaan Helm</h1>
+        <p>Unggah foto pengendara sepeda motor untuk memeriksa apakah helm terpasang dengan benar atau tidak benar menggunakan perbandingan <strong>CNN Baseline</strong> dan <strong>MobileNetV2 (Transfer Learning)</strong>.</p>
+      </section>
+
+      <section class="workspace-grid" aria-label="Area uji klasifikasi">
+        <div class="panel">
+          <h2 class="panel-title">Input Gambar Pengendara</h2>
+          <p class="panel-subtitle">Mendukung format JPG, JPEG, PNG, atau WEBP dengan ukuran maksimal 5 MB.</p>
+
+          <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Klik atau seret gambar untuk diunggah">
+            <div id="dropzone-empty" class="dropzone-empty">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <strong>Seret foto ke sini atau klik untuk memilih</strong>
+              <span>Pastikan area kepala dan helm terlihat jelas agar klasifikasi lebih akurat.</span>
+            </div>
+            <img id="preview-img" class="preview-img hidden" alt="Pratinjau gambar yang akan diklasifikasikan">
+          </div>
+
+          <div id="file-meta" class="file-meta hidden">
+            <span id="file-meta-name" class="file-meta-name mono"></span>
+            <button id="clear-image-btn" class="text-btn" type="button">Hapus gambar</button>
+          </div>
+
+          <div class="samples-row" aria-label="Coba dengan gambar contoh">
+            <span class="samples-label">Contoh cepat:</span>
+            <button class="sample-btn" id="sample-correct-btn" type="button" data-sample-url="assets/sample-correct.jpg" data-sample-name="contoh_helm_benar.jpg">
+              <img src="assets/sample-correct.jpg" alt="Contoh helm terpasang benar">
+              <span>Helm Benar</span>
+            </button>
+            <button class="sample-btn" id="sample-incorrect-btn" type="button" data-sample-url="assets/sample-incorrect.jpg" data-sample-name="contoh_helm_tidak_benar.jpg">
+              <img src="assets/sample-incorrect.jpg" alt="Contoh helm terpasang tidak benar">
+              <span>Helm Tidak Benar</span>
+            </button>
+          </div>
+
+          <span class="field-label">Pilih Model Klasifikasi</span>
+          <div class="segmented" role="radiogroup" aria-label="Pilih model klasifikasi">
+            <label class="seg-option">
+              <input type="radio" name="model_choice" value="both" checked>
+              <span>Bandingkan Keduanya</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="model_choice" value="cnn">
+              <span>CNN Baseline</span>
+            </label>
+            <label class="seg-option">
+              <input type="radio" name="model_choice" value="mobilenetv2">
+              <span>MobileNetV2 (TL)</span>
+            </label>
+          </div>
+
+          <button id="analyze-btn" class="btn-primary" type="button" disabled>
+            Analisis Gambar
+          </button>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Hasil Klasifikasi</h2>
+          <p class="panel-subtitle">Menampilkan label prediksi, tingkat keyakinan (<em>confidence score</em>), dan waktu inferensi.</p>
+
+          <div id="result-area" aria-live="polite">
+            <div class="result-placeholder">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 3a7 7 0 0 1 7 7v2.5a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 5 12.5V10a7 7 0 0 1 7-7Z"/>
+                <path d="M9 16v2a3 3 0 0 0 6 0v-2"/>
+              </svg>
+              <h3>Siap Menganalisis Gambar</h3>
+              <p>Unggah foto pengendara sepeda motor atau pilih gambar contoh di samping, lalu klik <strong>Analisis Gambar</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-label="Panduan visual ketepatan helm">
+        <div class="section-heading">
+          <h2>Acuan Kategori Klasifikasi</h2>
+          <p>Ilustrasi pembeda utama antara kelas <span class="mono">Correct way</span> dan <span class="mono">Incorrect way</span> pada dataset HelmetML.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <img src="assets/sample-correct.jpg" alt="Ilustrasi pengendara memakai helm dengan posisi rata dan tali dagu terkunci">
+            <div class="guide-body">
+              <span class="guide-status safe">Correct way</span>
+              <h3>Penggunaan Helm Benar</h3>
+              <p>Helm menutup kepala dengan posisi sejajar dan stabil, bagian dahi terlindungi, serta tali dagu terpasang dan terkunci rapat.</p>
+            </div>
+          </article>
+
+          <article class="guide-card">
+            <img src="assets/sample-incorrect.jpg" alt="Ilustrasi pengendara memakai helm miring ke belakang dan tali dagu tidak dikaitkan">
+            <div class="guide-body">
+              <span class="guide-status danger">Incorrect way</span>
+              <h3>Penggunaan Helm Tidak Benar</h3>
+              <p>Helm terpasang miring atau terlalu ke belakang sehingga dahi terbuka, dan/atau tali dagu dibiarkan longgar maupun tidak terkunci.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tugas Akhir PCD — Klasifikasi Ketepatan Penggunaan Helm (CNN &amp; MobileNetV2).</span>
+      <span>Dataset: <a href="https://data.mendeley.com/datasets/tm72fkfxd5/3" target="_blank" rel="noopener noreferrer">HelmetML V3 (CC BY 4.0)</a></span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

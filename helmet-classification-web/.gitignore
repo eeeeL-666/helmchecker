@@ -1,0 +1,22 @@
+# Dataset besar jangan di-commit ke Git
+data/raw/*
+!data/raw/.gitkeep
+data/splits/*.csv
+
+# Model binary besar (gunakan Git LFS / Google Drive untuk arsip)
+models/*.keras
+models/*.h5
+
+# Python & environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# File sistem & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

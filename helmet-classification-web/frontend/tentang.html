@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang &amp; Dataset — HelmCheck</title>
+  <meta name="description" content="Informasi latar belakang masalah, kebaruan penelitian, alur metodologi, dan detail dataset HelmetML V3 pada proyek klasifikasi ketepatan penggunaan helm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M16 7a8 8 0 0 1 8 8v3a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-3a8 8 0 0 1 8-8Zm0 8h8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4a7 7 0 0 1 7 7v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V11a7 7 0 0 1 7-7Z"/>
+            <path d="M12 11h7"/>
+            <path d="M9 16.5l1.5 3.5h3l1.5-3.5"/>
+          </svg>
+        </span>
+        <span>HelmCheck</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Klasifikasi</a>
+        <a class="nav-link" href="evaluasi.html">Evaluasi</a>
+        <a class="nav-link active" href="tentang.html">Tentang</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-chip" id="api-status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Memeriksa API...</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-intro">
+        <h1>Tentang Penelitian &amp; Dataset</h1>
+        <p>Klasifikasi Ketepatan Penggunaan Helm pada Pengendara Sepeda Motor Menggunakan Metode CNN dan MobileNetV2.</p>
+      </section>
+
+      <section class="two-col">
+        <article class="panel">
+          <h2 class="panel-title">Latar Belakang Masalah</h2>
+          <p class="panel-subtitle">Mengapa klasifikasi citra ketepatan helm diperlukan.</p>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.94rem;">
+            Penggunaan helm yang tidak tepat pada pengendara sepeda motor masih menjadi salah satu masalah keselamatan berkendara. Pemeriksaan penggunaan helm secara manual membutuhkan pengawasan langsung dan tidak selalu dapat dilakukan secara terus-menerus. Oleh karena itu, teknologi pengolahan citra digital dimanfaatkan untuk membantu mengenali ketepatan penggunaan helm melalui gambar guna meningkatkan kesadaran keselamatan berkendara bagi masyarakat dan pihak berkepentingan.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title">Kebaruan Penelitian</h2>
+          <p class="panel-subtitle">Fokus perbandingan arsitektur pada ketepatan pemakaian helm.</p>
+          <p style="margin:0;color:var(--ink-muted);font-size:0.94rem;">
+            Berbeda dari penelitian yang hanya mendeteksi keberadaan helm (pakai atau tidak pakai), penelitian ini membandingkan model <strong>CNN sederhana (<em>baseline</em>)</strong> dan <strong>MobileNetV2 (<em>Transfer Learning</em>)</strong> untuk mengklasifikasikan <strong>ketepatan cara penggunaan helm</strong> (benar dan tidak benar) pada dataset yang sama menggunakan metrik <em>accuracy</em>, <em>precision</em>, <em>recall</em>, dan <em>F1-score</em>.
+          </p>
+        </article>
+      </section>
+
+      <section class="panel mt-3">
+        <h2 class="panel-title">Profil Dataset HelmetML (V3)</h2>
+        <p class="panel-subtitle">Data publik dari Mendeley Data yang digunakan dengan mematuhi lisensi CC BY 4.0.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <th>Nama Dataset</th>
+                <td>HelmetML – Helmet Wearing Image Dataset (Version 3, 1 Juli 2024)</td>
+              </tr>
+              <tr>
+                <th>DOI &amp; Tautan</th>
+                <td class="mono"><a href="https://data.mendeley.com/datasets/tm72fkfxd5/3" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">10.17632/tm72fkfxd5.3</a></td>
+              </tr>
+              <tr>
+                <th>Lisensi</th>
+                <td>Creative Commons Attribution 4.0 (CC BY 4.0)</td>
+              </tr>
+              <tr>
+                <th>Jumlah Gambar</th>
+                <td>28.736 citra (berasal dari 7.212 citra asli dengan rasio augmentasi bawaan 1:3)</td>
+              </tr>
+              <tr>
+                <th>Resolusi Asli</th>
+                <td class="mono">768 × 576 piksel (diubah ke 224 × 224 saat prapemrosesan)</td>
+              </tr>
+              <tr>
+                <th>Kelas Utama</th>
+                <td><span class="mono">Correct way</span> (helm benar) &amp; <span class="mono">Incorrect way</span> (helm tidak benar)</td>
+              </tr>
+              <tr>
+                <th>Jenis Helm</th>
+                <td>Full-Face, Half-Face, Modular, dan Off-Road Helmet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warn mt-2">
+          <strong>Catatan Metodologis (Anti-Data Leakage &amp; Batasan Dataset)</strong>
+          <div>Karena dataset menyertakan augmentasi bawaan dengan rasio 1:3, proses pemisahan data di <span class="mono">notebooks/01_eda_audit_data.ipynb</span> wajib memeriksa pola nama file dan duplikat agar citra turunan tidak tersebar ke data latih dan data uji. Selain itu, pengambilan foto dilakukan pada satu subjek bermasker di area kampus (India) sehingga keterbatasan generalisasi pada pengendara umum dicatat dalam pembahasan laporan.</div>
+        </div>
+      </section>
+
+      <section class="two-col mt-3">
+        <article class="panel">
+          <h2 class="panel-title">Alur Kerja Sistem</h2>
+          <p class="panel-subtitle">Tahapan dari data mentah hingga klasifikasi di website.</p>
+          <ol class="steps-list">
+            <li><span class="step-num">01</span><div><strong>Audit &amp; Split Data</strong> — verifikasi distribusi kelas, cek duplikat, dan bagi <em>train/val/test</em> yang sama untuk kedua model.</div></li>
+            <li><span class="step-num">02</span><div><strong>Prapemrosesan Citra</strong> — perbaikan orientasi EXIF, konversi RGB, <em>resize</em> <span class="mono">224×224</span>, dan normalisasi khusus tiap arsitektur.</div></li>
+            <li><span class="step-num">03</span><div><strong>Pelatihan Model</strong> — CNN Baseline dilatih <em>from scratch</em> (<span class="mono">[0,1]</span>), MobileNetV2 memakai bobot ImageNet &amp; <em>fine-tuning</em> (<span class="mono">[-1,1]</span>).</div></li>
+            <li><span class="step-num">04</span><div><strong>Evaluasi &amp; Integrasi Web</strong> — metrik disimpan ke <span class="mono">metrics_summary.json</span> dan file <span class="mono">.keras</span> dimuat oleh server FastAPI.</div></li>
+          </ol>
+        </article>
+
+        <article class="panel">
+          <h2 class="panel-title">Checklist Penggunaan Helm yang Benar</h2>
+          <p class="panel-subtitle">Panduan praktis keselamatan berkendara bagi masyarakat.</p>
+          <ul class="checklist">
+            <li>Pilih ukuran helm yang pas dan memenuhi standar keselamatan (SNI) tanpa terasa longgar.</li>
+            <li>Posisikan helm rata menutup bagian atas kepala dan dahi, tidak miring ke belakang.</li>
+            <li>Pastikan tali pengikat dagu (<em>chin strap</em>) terpasang dan berbunyi klik sebelum berkendara.</li>
+            <li>Turunkan kaca pelindung (<em>visor</em>) saat melaju untuk melindungi mata dari debu dan angin.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel mt-3">
+        <h2 class="panel-title">Sitasi Resmi</h2>
+        <p class="panel-subtitle">Cantumkan atribusi berikut pada laporan dan publikasi sesuai lisensi CC BY 4.0.</p>
+        <div id="citation-dataset" class="citation-box">Khare, G., Suryawanshi, Y., &amp; Patil, K. (2024). Helmet Wearing Image Dataset (V3). Mendeley Data. https://doi.org/10.17632/tm72fkfxd5.3</div>
+        <button class="btn-secondary" type="button" data-copy-target="citation-dataset">Salin Sitasi Dataset</button>
+
+        <div id="citation-paper" class="citation-box mt-2">Patil, K., Jadhav, R., Suryawanshi, Y., Chumchu, P., Khare, G., &amp; Shinde, T. (2024). HelmetML: A dataset of helmet images for machine learning applications. Data in Brief, 56, 110790. https://doi.org/10.1016/j.dib.2024.110790</div>
+        <button class="btn-secondary" type="button" data-copy-target="citation-paper">Salin Sitasi Artikel</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tugas Akhir PCD — Klasifikasi Ketepatan Penggunaan Helm (CNN &amp; MobileNetV2).</span>
+      <span>Dataset: <a href="https://data.mendeley.com/datasets/tm72fkfxd5/3" target="_blank" rel="noopener noreferrer">HelmetML V3 (CC BY 4.0)</a></span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/tentang.js"></script>
+</body>
+</html>

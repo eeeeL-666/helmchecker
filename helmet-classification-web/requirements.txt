@@ -1,0 +1,17 @@
+# === Kebutuhan Utama Website & API ===
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+pillow>=10.3.0
+numpy>=1.26.0
+
+# === Inferensi & Training Model Deep Learning ===
+tensorflow>=2.16.0
+
+# === Opsional: Eksperimen PCD & Visualisasi Evaluasi ===
+# (Jalankan juga di Google Colab atau saat evaluasi lokal)
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+pandas>=2.2.0
+# opencv-python-headless>=4.10.0  # aktifkan jika memakai CLAHE

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluasi Model — HelmCheck</title>
+  <meta name="description" content="Perbandingan performa model CNN Baseline dan MobileNetV2 Transfer Learning berdasarkan accuracy, precision, recall, F1-score, dan confusion matrix.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f4c5c'/%3E%3Cpath d='M16 7a8 8 0 0 1 8 8v3a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-3a8 8 0 0 1 8-8Zm0 8h8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4a7 7 0 0 1 7 7v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V11a7 7 0 0 1 7-7Z"/>
+            <path d="M12 11h7"/>
+            <path d="M9 16.5l1.5 3.5h3l1.5-3.5"/>
+          </svg>
+        </span>
+        <span>HelmCheck</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Klasifikasi</a>
+        <a class="nav-link active" href="evaluasi.html">Evaluasi</a>
+        <a class="nav-link" href="tentang.html">Tentang</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-chip" id="api-status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Memeriksa API...</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-intro">
+        <h1>Evaluasi &amp; Perbandingan Model</h1>
+        <p>Performa <strong>CNN Baseline</strong> dan <strong>MobileNetV2 (Transfer Learning)</strong> diukur pada pembagian data uji (<em>test set</em>) yang sama menggunakan <em>accuracy</em>, <em>precision</em>, <em>recall</em>, dan <em>F1-score</em>.</p>
+      </section>
+
+      <div id="eval-status-banner"></div>
+
+      <section class="panel mt-3">
+        <h2 class="panel-title">Tabel Ringkasan Metrik</h2>
+        <p class="panel-subtitle">Nilai diperbarui otomatis dari berkas <span class="mono">outputs/metrics_summary.json</span>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">Normalisasi</th>
+                <th class="num">Accuracy</th>
+                <th class="num">Precision</th>
+                <th class="num">Recall</th>
+                <th class="num">F1-Score</th>
+                <th class="num">Inferensi</th>
+                <th class="num">Parameter</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-table-body">
+              <tr><td colspan="8" style="text-align:center;color:var(--ink-soft)">Memuat data evaluasi...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel mt-3">
+        <h2 class="panel-title">Perbandingan Visual per Metrik</h2>
+        <p class="panel-subtitle">Membandingkan langsung capaian CNN Baseline (abu-abu kebiruan) dan MobileNetV2 Transfer Learning (biru laut).</p>
+        <div id="bars-container" class="bar-compare-grid"></div>
+      </section>
+
+      <section class="panel mt-3">
+        <h2 class="panel-title">Confusion Matrix</h2>
+        <p class="panel-subtitle">Kelas positif (<span class="mono">1</span>) adalah <strong>Penggunaan Helm Tidak Benar</strong> agar sistem meminimalkan pelanggaran yang terlewat.</p>
+        <div id="cm-container" class="cm-grid"></div>
+      </section>
+
+      <section id="history-container" class="history-grid mt-3 hidden" aria-label="Kurva pelatihan"></section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Definisi Metrik Evaluasi</h2>
+          <p>Acuan perhitungan dari nilai TP, TN, FP, dan FN pada data uji.</p>
+        </div>
+        <div class="formula-grid">
+          <article class="formula-card">
+            <h3>Accuracy</h3>
+            <div class="formula-expr">(TP + TN) / (TP + TN + FP + FN)</div>
+            <p>Proporsi seluruh prediksi (benar maupun tidak benar) yang diklasifikasikan secara tepat.</p>
+          </article>
+          <article class="formula-card">
+            <h3>Precision</h3>
+            <div class="formula-expr">TP / (TP + FP)</div>
+            <p>Ketepatan prediksi ketika model menandai penggunaan helm tidak benar (mengurangi <em>false alarm</em>).</p>
+          </article>
+          <article class="formula-card">
+            <h3>Recall</h3>
+            <div class="formula-expr">TP / (TP + FN)</div>
+            <p>Kemampuan model menangkap kasus penggunaan helm tidak benar yang sesungguhnya (penting untuk keselamatan).</p>
+          </article>
+          <article class="formula-card">
+            <h3>F1-Score</h3>
+            <div class="formula-expr">2 × (Precision × Recall) / (Precision + Recall)</div>
+            <p>Rata-rata harmonik yang merangkum keseimbangan antara Precision dan Recall.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Tugas Akhir PCD — Klasifikasi Ketepatan Penggunaan Helm (CNN &amp; MobileNetV2).</span>
+      <span>Dataset: <a href="https://data.mendeley.com/datasets/tm72fkfxd5/3" target="_blank" rel="noopener noreferrer">HelmetML V3 (CC BY 4.0)</a></span>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/evaluasi.js"></script>
+</body>
+</html>

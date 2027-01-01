@@ -1,0 +1,22 @@
+{
+  "dataset": "HelmetML - Helmet Wearing Image Dataset (V3)",
+  "doi": "10.17632/tm72fkfxd5.3",
+  "license": "CC BY 4.0",
+  "image_size": [224, 224],
+  "classes": {
+    "0": {
+      "key": "Correct way",
+      "label_id": "Penggunaan Helm Benar"
+    },
+    "1": {
+      "key": "Incorrect way",
+      "label_id": "Penggunaan Helm Tidak Benar"
+    }
+  },
+  "threshold": 0.5,
+  "use_clahe": false,
+  "expected_files": {
+    "cnn": "models/cnn_baseline.keras",
+    "mobilenetv2": "models/mobilenetv2_tl.keras"
+  }
+}

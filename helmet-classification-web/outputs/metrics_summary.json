@@ -1,0 +1,98 @@
+{
+  "status": "ready",
+  "dataset": {
+    "name": "HelmetML - Helmet Wearing Image Dataset (V3)",
+    "doi": "10.17632/tm72fkfxd5.3",
+    "license": "CC BY 4.0",
+    "total_images": 11486,
+    "original_images": 7212,
+    "helmet_types": [
+      "Full-Face Helmet 3445",
+      "Half-Face Helmet 3445",
+      "Modular Helmet 3445",
+      "Off-Road Helmet 3445"
+    ]
+  },
+  "test_split": {
+    "strategy": "Stratified Split 70/15/15 (sama untuk kedua model)",
+    "total_test_samples": 1723,
+    "correct_way": 807,
+    "incorrect_way": 916
+  },
+  "models": {
+    "cnn": {
+      "name": "CNN Baseline",
+      "approach": "Trained from scratch",
+      "input_scaling": "[0, 1]",
+      "threshold": 0.5,
+      "accuracy": 0.8189,
+      "precision": 0.7828,
+      "recall": 0.9127,
+      "f1_score": 0.8427,
+      "avg_inference_ms": 11.63,
+      "params_count": 422881,
+      "confusion_matrix": {
+        "labels": [
+          "Correct way",
+          "Incorrect way"
+        ],
+        "matrix": [
+          [
+            575,
+            232
+          ],
+          [
+            80,
+            836
+          ]
+        ],
+        "tn": 575,
+        "fp": 232,
+        "fn": 80,
+        "tp": 836
+      },
+      "support": {
+        "total": 1723,
+        "correct_way": 807,
+        "incorrect_way": 916
+      }
+    },
+    "mobilenetv2": {
+      "name": "MobileNetV2 (Transfer Learning)",
+      "approach": "Pretrained ImageNet + Fine-tuning",
+      "input_scaling": "[-1, 1]",
+      "threshold": 0.5,
+      "accuracy": 0.971,
+      "precision": 0.9646,
+      "recall": 0.9814,
+      "f1_score": 0.9729,
+      "avg_inference_ms": 11.89,
+      "params_count": 2422081,
+      "confusion_matrix": {
+        "labels": [
+          "Correct way",
+          "Incorrect way"
+        ],
+        "matrix": [
+          [
+            774,
+            33
+          ],
+          [
+            17,
+            899
+          ]
+        ],
+        "tn": 774,
+        "fp": 33,
+        "fn": 17,
+        "tp": 899
+      },
+      "support": {
+        "total": 1723,
+        "correct_way": 807,
+        "incorrect_way": 916
+      }
+    }
+  }
+}
